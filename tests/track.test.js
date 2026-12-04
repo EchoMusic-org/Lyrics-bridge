@@ -6,6 +6,7 @@ import {
   getInterpolatedPositionMs,
   getSeekGeneration,
   getTrackKey,
+  isPlaybackAdvancing,
 } from '../src/track.js'
 import { createState } from '../src/state.js'
 
@@ -127,4 +128,28 @@ test('getInterpolatedPositionMs：无 clock 且暂停时使用快照位置', () 
   state.lastPositionTimestamp = Date.now() - 60000
   state.latestSnapshot = { playback: { isPlaying: false, currentTime: 12.5 } }
   assert.equal(getInterpolatedPositionMs(state), 12500)
+})
+
+test('isPlaybackAdvancing：clock 的 isAdvancing 决定是否推进', () => {
+  assert.equal(
+    isPlaybackAdvancing({ playback: { isPlaying: true, clock: { isAdvancing: true } } }),
+    true,
+  )
+  // 缓冲 / 引擎 seek：播放意图仍是播放态，但位置停住
+  assert.equal(
+    isPlaybackAdvancing({ playback: { isPlaying: true, clock: { isAdvancing: false } } }),
+    false,
+  )
+  // 播放意图为暂停时不推进，即使时钟自称推进
+  assert.equal(
+    isPlaybackAdvancing({ playback: { isPlaying: false, clock: { isAdvancing: true } } }),
+    false,
+  )
+})
+
+test('isPlaybackAdvancing：无 clock 的旧版宿主按播放态推断', () => {
+  assert.equal(isPlaybackAdvancing({ playback: { isPlaying: true } }), true)
+  assert.equal(isPlaybackAdvancing({ playback: { isPlaying: false } }), false)
+  assert.equal(isPlaybackAdvancing(null), false)
+  assert.equal(isPlaybackAdvancing({ playback: { isPlaying: true, clock: {} } }), true)
 })

@@ -161,6 +161,18 @@ export function getInterpolatedPositionMs(state) {
   return getCurrentPositionMs(state)
 }
 
+// 播放进度是否真实推进：缓冲、引擎 seek 期间播放意图可能仍是播放态，
+// 此时位置停住，服务端不应继续外推，否则恢复推进后要把进度退回来。
+// 旧版宿主无 clock 时按播放态推断。
+export function isPlaybackAdvancing(snapshot) {
+  const playback = snapshot?.playback || {}
+  const clock = playback.clock
+  if (clock && typeof clock === 'object' && typeof clock.isAdvancing === 'boolean') {
+    return playback.isPlaying === true && clock.isAdvancing
+  }
+  return playback.isPlaying === true
+}
+
 export function getCurrentAudioUrl(ctx) {
   try {
     const audioUrl = ctx.stores?.player?.currentAudioUrl

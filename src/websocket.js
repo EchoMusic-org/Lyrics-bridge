@@ -15,7 +15,13 @@ import { sendMusicData } from './musicdata.js'
 import { handleSetPlayMode, sendPlayModeState } from './playmode.js'
 import { refreshLatestSnapshot } from './snapshot.js'
 import { nextSeq } from './state.js'
-import { getCurrentAudioUrl, getCurrentTrack, getInterpolatedPositionMs, getTrackKey } from './track.js'
+import {
+  getCurrentAudioUrl,
+  getCurrentTrack,
+  getInterpolatedPositionMs,
+  getTrackKey,
+  isPlaybackAdvancing,
+} from './track.js'
 import { logDebug, toMilliseconds, toSeekSeconds, toText } from './utils.js'
 import { handleSetVolume, sendVolumeState } from './volume.js'
 
@@ -380,6 +386,8 @@ export function handleMessage(state, ctx, data) {
               position_ms: positionMs,
               duration_ms: durationMs,
               is_playing: isPlaying,
+              // 缓冲 / 引擎 seek 期间位置停住，服务端据此暂停外推
+              is_advancing: isPlaybackAdvancing(snapshot),
             })
             break
           }
