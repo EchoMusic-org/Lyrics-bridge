@@ -64,6 +64,7 @@ Lyrics-bridge/
 │   ├── favorite.js       # 收藏状态管理
 │   ├── volume.js         # 音量状态管理
 │   ├── playmode.js       # 播放模式状态管理
+│   ├── climax.js         # 歌曲高潮标记
 │   ├── websocket.js      # WebSocket 生命周期与消息分发
 │   ├── snapshot.js       # 播放快照订阅与处理
 │   └── settings.js       # 设置面板组件

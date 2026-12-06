@@ -14,6 +14,7 @@ export function createState() {
     unsubFavoriteWatch: null,
     unsubVolumeWatch: null,
     unsubPlayModeWatch: null,
+    unsubClimaxWatch: null,
     latestSnapshot: null,
     lastTrackKey: '',
     lastSentMusicDataKey: '',

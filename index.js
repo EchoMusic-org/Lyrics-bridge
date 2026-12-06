@@ -1,3 +1,4 @@
+import { initClimaxWatch } from './src/climax.js'
 import { HELPER_LAUNCH_WAIT_MS } from './src/constants.js'
 import { initFavoriteWatch } from './src/favorite.js'
 import { initPlayModeWatch } from './src/playmode.js'
@@ -92,6 +93,10 @@ function disposeBridge(state, ctx) {
     state.unsubPlayModeWatch()
     state.unsubPlayModeWatch = null
   }
+  if (state.unsubClimaxWatch) {
+    state.unsubClimaxWatch()
+    state.unsubClimaxWatch = null
+  }
   state.latestSnapshot = null
   state.lastTrackKey = ''
   state.lastSentMusicDataKey = ''
@@ -109,6 +114,7 @@ export default async function (ctx) {
   initFavoriteWatch(state, ctx)
   initVolumeWatch(state, ctx)
   initPlayModeWatch(state, ctx)
+  initClimaxWatch(state, ctx)
   await connect(state, ctx).catch(error => logDebug('初始连接失败', error))
   void launchHelper(state, ctx)
 
